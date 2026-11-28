@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,11 +14,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse at top, #554064, #171322 75%);
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at top, #514064, #171322 75%);
   color: white;
   font-family: Georgia, serif;
   text-align: center;
-  overflow-x: hidden;
 }
 
 #opening {
@@ -46,13 +46,14 @@ h1 {
 button {
   border: 1px solid white;
   border-radius: 30px;
-  padding: 15px 30px;
+  padding: 14px 27px;
   background: #f5d9ee;
   color: #49334e;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 2px;
   cursor: pointer;
   box-shadow: 0 0 20px #e9b8e8;
+  margin: 8px;
 }
 
 #angel {
@@ -67,7 +68,7 @@ button {
 }
 
 .wings {
-  font-size: 75px;
+  font-size: 78px;
   animation: flap 2s infinite ease-in-out;
   filter: drop-shadow(0 0 15px white);
 }
@@ -80,13 +81,25 @@ button {
 h2 {
   color: #ffe5f6;
   letter-spacing: 3px;
+  font-size: 22px;
 }
 
 .message {
   color: #e8d7ed;
-  line-height: 1.8;
+  line-height: 1.9;
   max-width: 500px;
   margin: 20px auto;
+}
+
+.rose {
+  font-size: 32px;
+  margin: 18px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 3px pink); }
+  to { filter: drop-shadow(0 0 15px #ffb5e5); }
 }
 
 .music {
@@ -106,16 +119,19 @@ iframe {
 
 #lyrics {
   max-width: 500px;
-  min-height: 100px;
-  margin: 30px auto;
+  min-height: 110px;
+  margin: 25px auto;
+  padding: 20px 10px;
   color: #ffe4f5;
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.8;
   text-shadow: 0 0 12px pink;
 }
 
 .lyric-line {
   animation: lyricAppear 1s ease;
+  color: #fff0fa;
+  text-shadow: 0 0 15px #ff9ddd;
 }
 
 @keyframes lyricAppear {
@@ -144,6 +160,21 @@ iframe {
   }
 }
 
+.star {
+  position: fixed;
+  color: white;
+  pointer-events: none;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 12px white;
+  }
+}
+
 .footer {
   margin-top: 45px;
   color: #d9c4e5;
@@ -159,6 +190,7 @@ iframe {
   <div class="wings">🪽</div>
   <h1>ANGEL</h1>
   <p class="subtitle">A LITTLE PIECE OF HEAVEN</p>
+  <p>Somewhere among the stars ♡</p>
   <button onclick="openAngel()">OPEN MY ANGEL ♡</button>
 </section>
 
@@ -183,6 +215,9 @@ iframe {
   </div>
 
   <h2>♡ A LITTLE SONG ♡</h2>
+
+  <button onclick="startLyrics()">START LYRICS ♡</button>
+
   <div id="lyrics">
     Press play and enjoy the music.
   </div>
@@ -191,10 +226,26 @@ iframe {
 </section>
 
 <script>
+const songLyrics = [
+  "Cảm ơn Không sao mà em đây rồi",
+  "Anh ơi buồn cứ khóc",
+  "Bao lâu nay anh đã cố mạnh mẽ rồi",
+  "Chỉ một lần thôi, chỉ một lần này thôi",
+  "Hãy để em được vỗ về nỗi buồn của anh",
+  "Như bao lần anh đã từng bên em",
+  "Khi em khóc giờ là lúc em bên anh khi anh cần",
+  "Hãy cứ yếu đuối đi anh",
+  "Nếu muốn cứ khóc đi anh",
+  "Rồi ngày mai tất cả mọi thứ sẽ qua anh à"
+];
+
+let lyricTimer = null;
+
 function openAngel() {
   document.getElementById("opening").style.display = "none";
   document.getElementById("angel").style.display = "block";
   startFloating();
+  createStars();
 }
 
 function createFloating() {
@@ -218,8 +269,47 @@ function startFloating() {
   createFloating();
   setInterval(createFloating, 650);
 }
+
+function createStars() {
+  for (let i = 0; i < 45; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.textContent = "✦";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (5 + Math.random() * 10) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(star);
+  }
+}
+
+function startLyrics() {
+  clearInterval(lyricTimer);
+
+  let index = 0;
+  const display = document.getElementById("lyrics");
+
+  function showLine() {
+    if (index >= songLyrics.length) {
+      clearInterval(lyricTimer);
+      display.textContent = "♡ Always here ♡";
+      return;
+    }
+
+    display.innerHTML = "";
+
+    const line = document.createElement("div");
+    line.className = "lyric-line";
+    line.textContent = songLyrics[index];
+
+    display.appendChild(line);
+    index++;
+  }
+
+  showLine();
+  lyricTimer = setInterval(showLine, 4500);
+}
 </script>
 
 </body>
 </html>
-
