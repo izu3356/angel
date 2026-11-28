@@ -1,1 +1,278 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e1b">
+<title>ANGEL</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center,
+    #39334e 0%, #171424 55%, #05050b 100%);
+  color: white;
+  font-family: Georgia, serif;
+}
+
+.scene {
+  min-height: 100svh;
+  padding: 35px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  text-shadow: 0 0 12px white;
+  animation: sparkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+/* ANGEL WINGS */
+
+.wings {
+  width: min(90vw, 370px);
+  height: 220px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 18px white);
+  margin-bottom: 15px;
+}
+
+.wing {
+  position: absolute;
+  width: 48%;
+  height: 80%;
+  top: 10%;
+  transform-origin: 100% 90%;
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f1edf9 50%,
+    #c9c1da
+  );
+  border-radius: 90% 10% 75% 20%;
+  box-shadow: inset 0 0 18px white;
+}
+
+.left {
+  right: 50%;
+  animation: flapLeft 3.5s ease-in-out infinite;
+}
+
+.right {
+  left: 50%;
+  transform: scaleX(-1);
+  animation: flapRight 3.5s ease-in-out infinite;
+}
+
+.wing::before,
+.wing::after {
+  content: "";
+  position: absolute;
+  width: 85%;
+  height: 22%;
+  left: 8%;
+  background: linear-gradient(90deg, white, #ddd7ec);
+  border-radius: 100% 0 100% 0;
+  box-shadow: 0 5px 12px #bcb4cf;
+}
+
+.wing::before {
+  top: 35%;
+  transform: rotate(-25deg);
+}
+
+.wing::after {
+  top: 55%;
+  transform: rotate(-10deg);
+}
+
+@keyframes flapLeft {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(-23deg); }
+}
+
+@keyframes flapRight {
+  0%, 100% {
+    transform: scaleX(-1) rotate(-8deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(-23deg);
+  }
+}
+
+.glow {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 25px 12px white;
+  z-index: 2;
+}
+
+/* TITLE */
+
+h1 {
+  font-size: clamp(35px, 9vw, 48px);
+  letter-spacing: 12px;
+  font-weight: normal;
+  text-shadow: 0 0 25px white;
+  animation: fadeIn 3s ease both;
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: #e0d9ef;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.message {
+  margin-top: 30px;
+  font-size: 14px;
+  line-height: 2;
+  color: #e8e3f2;
+  letter-spacing: 1px;
+  animation: fadeIn 4s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SPOTIFY */
+
+.music {
+  width: min(90%, 350px);
+  margin-top: 35px;
+  animation: fadeIn 5s ease both;
+}
+
+.music p {
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+  color: #e7e0f5;
+}
+
+iframe {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #aaa2bd;
+}
+
+@media (max-height: 700px) {
+  .wings { height: 175px; }
+  .message { margin-top: 20px; }
+  .music { margin-top: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="stars" id="stars"></div>
+
+  <div class="wings">
+    <div class="wing left"></div>
+    <div class="wing right"></div>
+    <div class="glow"></div>
+  </div>
+
+  <h1>ANGEL</h1>
+
+  <p class="subtitle">
+    A LITTLE PIECE OF HEAVEN
+  </p>
+
+  <p class="message">
+    Some things are too beautiful<br>
+    to be forgotten.
+  </p>
+
+  <div class="music">
+    <p>♫ OUR MELODY ♫</p>
+
+    <iframe
+      src="https://open.spotify.com/embed/track/0pBpGMFeTOh5PH7BTA7Xoe?utm_source=generator"
+      height="152"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <footer>
+    MADE WITH LOVE
+  </footer>
+
+</div>
+
+<script>
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 55; i++) {
+  const star = document.createElement("span");
+
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize =
+    (5 + Math.random() * 10) + "px";
+  star.style.animationDelay =
+    Math.random() * 4 + "s";
+  star.style.animationDuration =
+    (2 + Math.random() * 4) + "s";
+
+  stars.appendChild(star);
+}
+</script>
+
+</body>
+</html>
+
